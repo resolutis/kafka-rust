@@ -40,12 +40,24 @@ use crate::tls::OpenSslConnector;
 ///
 /// Used with `SASL_SSL` or `SASL_PLAINTEXT` security protocols.
 #[cfg(any(feature = "security-rustls", feature = "security-openssl"))]
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct SaslConfig {
     /// SASL mechanism name (e.g. "PLAIN")
     pub mechanism: String,
     pub username: String,
     pub password: String,
+}
+
+/// Hand-written so that the password never ends up in logs.
+#[cfg(any(feature = "security-rustls", feature = "security-openssl"))]
+impl fmt::Debug for SaslConfig {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("SaslConfig")
+            .field("mechanism", &self.mechanism)
+            .field("username", &self.username)
+            .field("password", &"<redacted>")
+            .finish()
+    }
 }
 
 /// Security relevant configuration options for `KafkaClient`.
