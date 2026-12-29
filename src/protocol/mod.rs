@@ -176,6 +176,9 @@ pub fn to_crc(data: &[u8]) -> u32 {
 
 /// Safely converts a Duration into the number of milliseconds as a
 /// i32 as often required in the kafka protocol.
+///
+/// Truncates to whole milliseconds, except that a non-zero duration
+/// shorter than one millisecond is rounded up to 1.
 pub fn to_millis_i32(d: Duration) -> Result<i32> {
     let m = d
         .as_secs()
@@ -183,6 +186,8 @@ pub fn to_millis_i32(d: Duration) -> Result<i32> {
         .saturating_add(u64::from(d.subsec_millis()));
     if m > i32::MAX as u64 {
         Err(Error::InvalidDuration)
+    } else if m == 0 && !d.is_zero() {
+        Ok(1)
     } else {
         Ok(m as i32)
     }
