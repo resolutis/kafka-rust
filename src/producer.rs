@@ -195,7 +195,7 @@ impl<K: fmt::Debug, V: fmt::Debug> fmt::Debug for Record<'_, K, V> {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(
             f,
-            "Record {{ topic: {}, partition: {}, key: {:?}, value: {:?} }}",
+            "Record {{ topic: {:?}, partition: {}, key: {:?}, value: {:?} }}",
             self.topic, self.partition, self.key, self.value
         )
     }
