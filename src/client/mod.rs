@@ -140,7 +140,7 @@ struct ClientConfig {
 
 /// Possible values when querying a topic's offset.
 /// See `KafkaClient::fetch_offsets`.
-#[derive(Debug, Copy, Clone)]
+#[derive(Debug, Copy, Clone, PartialEq, Eq)]
 pub enum FetchOffset {
     /// Receive the earliest available offset.
     Earliest,
@@ -255,7 +255,7 @@ impl<'a> AsRef<CommitOffset<'a>> for CommitOffset<'a> {
 /// Possible choices on acknowledgement requirements when
 /// producing/sending messages to Kafka. See
 /// `KafkaClient::produce_messages`.
-#[derive(Debug, Copy, Clone)]
+#[derive(Debug, Copy, Clone, PartialEq, Eq)]
 pub enum RequiredAcks {
     /// Indicates to the receiving Kafka broker not to acknowledge
     /// messages sent to it at all. Sending messages with this
