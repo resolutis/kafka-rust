@@ -8,7 +8,7 @@
 pub use crate::compression::Compression;
 use crate::protocol::list_offset::ListOffsetVersion;
 pub use crate::utils::PartitionOffset;
-use crate::utils::TimestampedPartitionOffset;
+pub use crate::utils::TimestampedPartitionOffset;
 use std;
 use std::collections::hash_map;
 use std::collections::hash_map::HashMap;
